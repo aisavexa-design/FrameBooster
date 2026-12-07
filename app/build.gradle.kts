@@ -14,6 +14,18 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+
+        ndk {
+            // Galaxy M35 arm64 hai. Build time bachane ke liye sirf ye ABI.
+            abiFilters += listOf("arm64-v8a")
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("../engine/CMakeLists.txt")
+            cppFlags += listOf("-std=c++17", "-fexceptions")
+        }
     }
 
     buildTypes {
